@@ -1,2 +1,2 @@
-image: ghcr.io/tomaravi7/my-nextjs-app:latest
+image: ghcr.io/tomaravi7/my-nextjs-app:sha-4740f69283c512db91493c23f3c2f15f4c5f435c
 imagePullPolicy: IfNotPresent
