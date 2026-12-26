@@ -1,2 +1,11 @@
 image: ghcr.io/tomaravi7/my-nextjs-app:latest
 imagePullPolicy: IfNotPresent
+spec:
+  imagePullSecrets:
+    - name: ghcr-secret
+  containers:
+    - name: nextjs
+      image: ghcr.io/tomaravi7/my-nextjs-app:latest
+      imagePullPolicy: IfNotPresent
+      ports:
+        - containerPort: 3000
