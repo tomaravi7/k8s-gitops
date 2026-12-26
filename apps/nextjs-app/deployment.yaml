@@ -1,16 +1,22 @@
-<<<<<<< HEAD
-image: ghcr.io/tomaravi7/my-nextjs-app:latest
-imagePullPolicy: IfNotPresent
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-nextjs
 spec:
-  imagePullSecrets:
-    - name: ghcr-secret
-  containers:
-    - name: nextjs
-      image: ghcr.io/tomaravi7/my-nextjs-app:latest
-      imagePullPolicy: IfNotPresent
-      ports:
-        - containerPort: 3000
-=======
-image: ghcr.io/tomaravi7/my-nextjs-app:sha-4740f69283c512db91493c23f3c2f15f4c5f435c
-imagePullPolicy: IfNotPresent
->>>>>>> 5cca081fcf37d21da0d6668e314cdb76ff389d64
+  replicas: 1
+  selector:
+    matchLabels:
+      app: my-nextjs
+  template:
+    metadata:
+      labels:
+        app: my-nextjs
+    spec:
+      imagePullSecrets:
+        - name: ghcr-secret
+      containers:
+        - name: nextjs
+          image: ghcr.io/tomaravi7/my-nextjs-app:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000

@@ -1,20 +1,22 @@
-apiVersion: argoproj.io/v1alpha1
-kind: Application
+apiVersion: apps/v1
+kind: Deployment
 metadata:
-  name: my-nginx
-  namespace: argocd
+  name: my-nextjs
 spec:
-  project: default
-  source:
-    repoURL: https://github.com/tomaravi7/k8s-gitops
-    targetRevision: main
-    path: apps/my-nginx
-  destination:
-    server: https://kubernetes.default.svc
-    namespace: demo-app
-  syncPolicy:
-    automated:
-      prune: true
-      selfHeal: true
-    syncOptions:
-      - CreateNamespace=true
+  replicas: 1
+  selector:
+    matchLabels:
+      app: my-nextjs
+  template:
+    metadata:
+      labels:
+        app: my-nextjs
+    spec:
+      imagePullSecrets:
+        - name: ghcr-secret
+      containers:
+        - name: nextjs
+          image: ghcr.io/tomaravi7/my-nextjs-app:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
