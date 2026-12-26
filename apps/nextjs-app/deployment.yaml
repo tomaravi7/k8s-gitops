@@ -1,0 +1,2 @@
+image: ghcr.io/tomaravi7/my-nextjs-app:latest
+imagePullPolicy: IfNotPresent
